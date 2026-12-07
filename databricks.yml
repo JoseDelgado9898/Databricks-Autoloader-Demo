@@ -1,0 +1,37 @@
+bundle:
+  name: autoloader_s3
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog that holds the bronze/silver schemas and the raw_parquet volume.
+    default: main
+  bronze_schema:
+    description: Schema containing the external volume `raw_parquet` and the bronze streaming table.
+    default: bronze
+  silver_schema:
+    description: Schema for the silver (cleaned) streaming table.
+    default: silver
+  pipeline_language:
+    description: Which transformation set to deploy — `sql` or `python` (src/autoloader_s3/transformations_<language>).
+    default: sql
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://dbc-5462459c-39fa.cloud.databricks.com
+    variables:
+      catalog: luminint_demo
+      bronze_schema: bronze
+      silver_schema: silver
+
+  prod:
+    mode: production
+    # workspace:
+    #   profile: <your-prod-profile>
+    #   root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    # variables:
+    #   catalog: <prod_catalog>

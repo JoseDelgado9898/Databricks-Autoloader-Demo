@@ -1,0 +1,20 @@
+resources:
+  pipelines:
+    autoloader_s3:
+      name: autoloader_s3_pipeline
+      catalog: ${var.catalog}
+      schema: ${var.bronze_schema}
+      serverless: true
+      continuous: false
+      channel: CURRENT
+
+      root_path: ../src/autoloader_s3
+      libraries:
+        - glob:
+            include: ../src/autoloader_s3/transformations_${var.pipeline_language}/**
+
+      # Read by the transformation code via ${catalog} (SQL) / spark.conf.get("catalog") (Python)
+      configuration:
+        catalog: ${var.catalog}
+        bronze_schema: ${var.bronze_schema}
+        silver_schema: ${var.silver_schema}
